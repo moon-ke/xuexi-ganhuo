@@ -609,7 +609,7 @@ topBtn.addEventListener('click', ()=>window.scrollTo({top:0, behavior:'smooth'})
    同一设备（浏览器）永久只计一次「总浏览」，
    每天只计一次「今日」，刷新或重复打开都不加数。
    localStorage 不可用时自动降级为只读展示。            */
-const NS = 'xuexi-ganhuo';
+const NS = 'xuexi-ganhuo-live';
 const API = 'https://abacus.jasoncameron.dev';
 const store = {
   get(k){ try{ return localStorage.getItem(k); }catch(e){ return null; } },

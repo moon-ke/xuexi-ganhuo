@@ -17,7 +17,7 @@ index.html    整站（HTML + CSS + JS 全部内联）
 
 ## 浏览统计
 
-- 接口：abacus（`https://abacus.jasoncameron.dev`），命名空间 `xuexi-ganhuo`
+- 接口：abacus（`https://abacus.jasoncameron.dev`），命名空间 `xuexi-ganhuo-live`
 - 键：`total` 为总浏览，`dayYYYYMMDD` 为当日访问
 - 去重：浏览器本地标记，同一设备总浏览只计一次、每天只计一次，刷新不重复计数
 - 说明：换浏览器 / 清缓存 / 换设备会重新计一次；接口不可用时页面显示「—」，不影响使用
