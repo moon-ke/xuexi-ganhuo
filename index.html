@@ -1,0 +1,695 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>学习干货站 · 大学生资源索引</title>
+<meta name="description" content="网站导航、知识库、电子书、期末复习、考证、考研、论文，一站式学习资源入口。">
+<link rel="preconnect" href="https://miaoda.feishu.cn">
+<link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Serif+SC:wght@400;600;700;900&family=Noto+Sans+SC:wght@300;400;500;700&display=swap">
+<style>
+  :root{
+    --paper:#F5F2EA;
+    --paper-2:#EFEBE0;
+    --card:#FCFAF5;
+    --ink:#17181A;
+    --ink-2:#3E3F42;
+    --muted:#78766F;
+    --line:#D9D3C5;
+    --line-2:#C6BEAC;
+    --accent:#14524A;
+    --accent-soft:#E4EDE9;
+    --seal:#B8452C;
+    --shadow:0 1px 0 rgba(23,24,26,.04), 0 10px 24px -18px rgba(23,24,26,.45);
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    font-family:"Noto Sans SC","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+    color:var(--ink);
+    background-color:var(--paper);
+    background-image:
+      radial-gradient(rgba(23,24,26,.045) 1px, transparent 1px),
+      radial-gradient(rgba(23,24,26,.03) 1px, transparent 1px);
+    background-size:18px 18px, 36px 36px;
+    background-position:0 0, 9px 9px;
+    -webkit-font-smoothing:antialiased;
+  }
+  .serif{font-family:"Noto Serif SC","Songti SC","SimSun",serif;}
+
+  /* ============ 顶栏 ============ */
+  .topbar{
+    position:sticky; top:0; z-index:40;
+    background:rgba(245,242,234,.86);
+    backdrop-filter:blur(14px) saturate(140%);
+    border-bottom:1px solid var(--line);
+  }
+  .topbar-inner{
+    max-width:1180px; margin:0 auto; padding:12px 24px;
+    display:flex; align-items:center; gap:18px;
+  }
+  .brand{display:flex; align-items:center; gap:10px; text-decoration:none; color:inherit; flex-shrink:0;}
+  .brand-mark{
+    width:34px;height:34px;border-radius:4px;background:var(--accent);color:#F5F2EA;
+    display:grid;place-items:center;font-family:"Noto Serif SC",serif;font-weight:700;font-size:17px;
+    box-shadow:0 4px 10px -6px rgba(20,82,74,.9);
+  }
+  .brand-txt{line-height:1.15;}
+  .brand-name{font-family:"Noto Serif SC",serif;font-weight:700;font-size:17px;letter-spacing:.02em;}
+  .brand-sub{font-size:10px;letter-spacing:.22em;color:var(--muted);text-transform:uppercase;}
+
+  .search{
+    margin-left:auto; position:relative; flex:1 1 300px; max-width:380px;
+  }
+  .search input{
+    width:100%; padding:9px 38px 9px 36px; border:1px solid var(--line-2); border-radius:999px;
+    background:var(--card); color:var(--ink); font-size:13.5px; font-family:inherit;
+    outline:none; transition:border-color .2s, box-shadow .2s;
+  }
+  .search input::placeholder{color:#9A968C;}
+  .search input:focus{border-color:var(--accent); box-shadow:0 0 0 3px rgba(20,82,74,.10);}
+  .search .ico{position:absolute;left:13px;top:50%;transform:translateY(-50%);width:15px;height:15px;opacity:.5;}
+  .search kbd{
+    position:absolute;right:10px;top:50%;transform:translateY(-50%);
+    font-family:inherit;font-size:10px;color:var(--muted);border:1px solid var(--line);
+    background:var(--paper-2);border-radius:4px;padding:1px 5px;line-height:1.5;
+  }
+  .top-cta{
+    flex-shrink:0; display:inline-flex; align-items:center; gap:7px;
+    text-decoration:none; font-size:12.5px; color:var(--accent); font-weight:500;
+    border:1px solid rgba(20,82,74,.28); background:var(--accent-soft);
+    padding:7px 13px; border-radius:999px; transition:.2s;
+  }
+  .top-cta:hover{background:var(--accent); color:var(--paper);}
+  .top-cta svg{width:14px;height:14px;}
+
+  /* ============ 头部 ============ */
+  .hero{max-width:1180px; margin:0 auto; padding:64px 24px 34px; position:relative;}
+  .hero-grid{display:grid; grid-template-columns:1fr 186px; gap:40px; align-items:end;}
+  .eyebrow{
+    display:inline-flex; align-items:center; gap:9px; font-size:11px; letter-spacing:.2em;
+    color:var(--accent); text-transform:uppercase; margin-bottom:18px;
+  }
+  .eyebrow::before{content:"";width:26px;height:1px;background:var(--accent);}
+  .hero h1{
+    font-family:"Noto Serif SC",serif; font-weight:900; margin:0 0 18px;
+    font-size:clamp(34px,5.4vw,62px); line-height:1.22; letter-spacing:-.015em;
+  }
+  .hero h1 em{
+    font-style:normal; white-space:nowrap;
+    border-bottom:2px solid rgba(184,69,44,.4);
+    padding-bottom:.04em;
+  }
+  .hero p{
+    margin:0; max-width:600px; color:var(--ink-2); font-size:15px; line-height:1.85; font-weight:300;
+  }
+  .stats{display:flex; gap:26px; margin-top:28px; flex-wrap:wrap;}
+  .stat{}
+  .stat b{font-family:"Noto Serif SC",serif; font-size:26px; font-weight:700; letter-spacing:-.02em;}
+  .stat span{display:block; font-size:11px; color:var(--muted); letter-spacing:.12em; margin-top:2px;}
+
+  /* 浏览统计 */
+  .visits{
+    display:inline-flex; align-items:center; gap:9px; margin-top:22px;
+    padding:6px 13px; border:1px solid var(--line); border-radius:999px; background:var(--card);
+    font-size:11.5px; color:var(--muted); cursor:default;
+  }
+  .visits .dot-live{
+    width:6px; height:6px; border-radius:50%; background:#3A6B43; flex-shrink:0;
+    box-shadow:0 0 0 0 rgba(58,107,67,.45); animation:pulse 2.6s ease-out infinite;
+  }
+  @keyframes pulse{
+    0%{box-shadow:0 0 0 0 rgba(58,107,67,.42);}
+    70%{box-shadow:0 0 0 7px rgba(58,107,67,0);}
+    100%{box-shadow:0 0 0 0 rgba(58,107,67,0);}
+  }
+  .visits b{
+    font-family:"Noto Serif SC",serif; font-size:15px; font-weight:700; color:var(--ink);
+    font-variant-numeric:tabular-nums; letter-spacing:.01em; margin:0 2px;
+  }
+  .visits .sep{opacity:.45;}
+
+  .hero-side{
+    border-left:1px solid var(--line-2); padding-left:18px; text-align:left;
+    color:var(--muted); font-size:10px; letter-spacing:.24em; line-height:2.1;
+  }
+  .hero-side .no{font-family:"Noto Serif SC",serif; font-size:34px; font-weight:700; color:var(--ink); letter-spacing:0; display:block; line-height:1; margin-bottom:10px;}
+
+  /* ============ 群提示 ============ */
+  .notice{
+    max-width:1180px; margin:0 auto 40px; padding:0 24px;
+  }
+  .notice-inner{
+    display:flex; align-items:center; gap:14px; flex-wrap:wrap;
+    background:var(--card); border:1px solid var(--line); border-left:3px solid var(--seal);
+    padding:13px 18px; font-size:13px; color:var(--ink-2);
+  }
+  .notice-inner strong{font-weight:700; color:var(--ink);}
+  .notice-inner .tag{
+    font-size:10px; letter-spacing:.14em; color:var(--seal); border:1px solid rgba(184,69,44,.3);
+    padding:2px 7px; border-radius:3px; flex-shrink:0;
+  }
+  .notice-inner .hint{color:var(--muted);}
+
+  /* ============ 筛选 ============ */
+  .filters{
+    position:sticky; top:59px; z-index:30;
+    background:rgba(245,242,234,.92); backdrop-filter:blur(12px);
+    border-top:1px solid transparent; border-bottom:1px solid var(--line);
+    padding:11px 0;
+  }
+  .filters-inner{max-width:1180px; margin:0 auto; padding:0 24px; display:flex; gap:8px; overflow-x:auto; scrollbar-width:none;}
+  .filters-inner::-webkit-scrollbar{display:none;}
+  .chip{
+    flex-shrink:0; cursor:pointer; font-family:inherit; font-size:12.5px; color:var(--ink-2);
+    background:transparent; border:1px solid var(--line-2); border-radius:999px;
+    padding:6px 13px; display:inline-flex; align-items:center; gap:7px; transition:.18s;
+    white-space:nowrap;
+  }
+  .chip:hover{border-color:var(--accent); color:var(--accent);}
+  .chip.on{background:var(--accent); border-color:var(--accent); color:#F7F4EC;}
+  .chip .n{font-size:10px; opacity:.62; font-variant-numeric:tabular-nums;}
+  .chip .dot{width:5px;height:5px;border-radius:50%;background:currentColor;opacity:.5;}
+  .chip.on .dot{opacity:.9;}
+
+  /* ============ 卡片 ============ */
+  .section{max-width:1180px; margin:0 auto; padding:26px 24px 0;}
+  .sec-head{display:flex; align-items:baseline; gap:14px; margin:26px 0 16px;}
+  .sec-head h2{
+    font-family:"Noto Serif SC",serif; font-size:19px; font-weight:700; margin:0; letter-spacing:.01em;
+    display:flex; align-items:center; gap:10px;
+  }
+  .sec-head h2 .bar{width:3px;height:16px;background:var(--catc,var(--accent)); border-radius:2px;}
+  .sec-head .line{flex:1; height:1px; background:var(--line);}
+  .sec-head .cnt{font-size:11px; color:var(--muted); letter-spacing:.1em;}
+
+  .grid{display:grid; grid-template-columns:repeat(3,1fr); gap:16px;}
+  .card{
+    display:flex; flex-direction:column; text-align:left; cursor:pointer;
+    background:var(--card); border:1px solid var(--line); border-radius:6px;
+    padding:18px 18px 14px; position:relative; overflow:hidden;
+    box-shadow:var(--shadow); font-family:inherit; color:inherit;
+    transition:transform .22s cubic-bezier(.2,.7,.3,1), box-shadow .22s, border-color .22s;
+    opacity:0; transform:translateY(10px);
+  }
+  .card.in{opacity:1; transform:none;}
+  .card::before{
+    content:""; position:absolute; left:0; top:0; width:100%; height:3px;
+    background:var(--catc,var(--accent)); opacity:.9; transform:scaleX(0); transform-origin:left;
+    transition:transform .3s;
+  }
+  .card:hover{transform:translateY(-4px); border-color:var(--catc,var(--accent)); box-shadow:0 18px 36px -26px rgba(23,24,26,.6);}
+  .card:hover::before{transform:scaleX(1);}
+  .card-top{display:flex; align-items:center; gap:8px; margin-bottom:12px;}
+  .idx{
+    font-family:"Noto Serif SC",serif; font-size:11px; letter-spacing:.06em; color:var(--muted);
+    font-variant-numeric:tabular-nums;
+  }
+  .cat-label{
+    font-size:10px; letter-spacing:.14em; color:var(--catc,var(--accent));
+    border:1px solid color-mix(in srgb, var(--catc,var(--accent)) 34%, transparent);
+    padding:2px 7px; border-radius:3px; background:color-mix(in srgb, var(--catc,var(--accent)) 7%, transparent);
+  }
+  .hot{
+    margin-left:auto; font-size:9.5px; letter-spacing:.1em; color:var(--seal);
+    display:inline-flex; align-items:center; gap:4px;
+  }
+  .hot::before{content:"";width:4px;height:4px;border-radius:50%;background:var(--seal);}
+
+  .card h3{
+    font-family:"Noto Serif SC",serif; font-size:17px; font-weight:600; margin:0 0 8px;
+    line-height:1.45; letter-spacing:.01em;
+  }
+  .card .desc{
+    font-size:12.5px; line-height:1.75; color:var(--muted); margin:0 0 18px; flex:1;
+    display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden;
+  }
+  .card-foot{
+    display:flex; align-items:center; gap:8px; padding-top:11px; border-top:1px dashed var(--line);
+    font-size:11px; color:var(--muted);
+  }
+  .form{
+    font-size:10px; letter-spacing:.08em; padding:2px 6px; border-radius:3px;
+    background:var(--paper-2); color:var(--ink-2);
+  }
+  .arrow{margin-left:auto; display:inline-flex; align-items:center; gap:5px; color:var(--accent); font-size:11px; transition:gap .2s;}
+  .card:hover .arrow{gap:9px;}
+  .arrow svg{width:12px;height:12px;}
+  .card.need .arrow{color:var(--seal);}
+
+  /* 空状态 */
+  .empty{
+    display:none; text-align:center; padding:70px 20px; color:var(--muted);
+    border:1px dashed var(--line-2); border-radius:6px; background:var(--card);
+  }
+  .empty .big{font-family:"Noto Serif SC",serif; font-size:20px; color:var(--ink); margin-bottom:8px;}
+  .empty .q{color:var(--seal);}
+
+  /* ============ 底部 ============ */
+  footer{
+    max-width:1180px; margin:66px auto 0; padding:30px 24px 46px; border-top:1px solid var(--line);
+    display:flex; gap:24px; flex-wrap:wrap; align-items:flex-start; justify-content:space-between;
+    font-size:11.5px; color:var(--muted); line-height:1.9;
+  }
+  .foot-brand{display:flex; align-items:center; gap:10px;}
+  .foot-brand .brand-mark{width:26px;height:26px;font-size:13px;}
+  .foot-brand b{font-family:"Noto Serif SC",serif; font-size:13px; color:var(--ink); font-weight:700;}
+  .foot-right{text-align:right;}
+  .foot-right .wechat{color:var(--ink-2);}
+
+  /* 返回顶部 */
+  .totop{
+    position:fixed; right:22px; bottom:24px; z-index:50;
+    width:40px;height:40px;border-radius:50%; border:1px solid var(--line-2); background:var(--card);
+    color:var(--accent); display:grid; place-items:center; cursor:pointer;
+    box-shadow:0 8px 20px -14px rgba(23,24,26,.6);
+    opacity:0; pointer-events:none; transform:translateY(8px); transition:.24s;
+  }
+  .totop.show{opacity:1; pointer-events:auto; transform:none;}
+  .totop svg{width:15px;height:15px;}
+
+  /* toast */
+  .toast{
+    position:fixed; left:50%; bottom:34px; transform:translate(-50%,20px); z-index:60;
+    background:var(--ink); color:#F5F2EA; font-size:12.5px; line-height:1.7;
+    padding:11px 18px; border-radius:4px; max-width:min(520px,86vw);
+    opacity:0; pointer-events:none; transition:.26s; text-align:center;
+  }
+  .toast.show{opacity:1; transform:translate(-50%,0);}
+
+  @media (max-width:900px){
+    .hero-grid{grid-template-columns:1fr; gap:26px;}
+    .hero-side{border-left:none; border-top:1px solid var(--line); padding:14px 0 0; display:flex; gap:10px; align-items:baseline; letter-spacing:.18em;}
+    .hero-side .no{font-size:22px; margin:0;}
+    .grid{grid-template-columns:repeat(2,1fr);}
+    .top-cta span{display:none;}
+  }
+  @media (max-width:640px){
+    .topbar-inner{padding:10px 16px; gap:10px; flex-wrap:wrap;}
+    .brand{flex:1 1 auto;}
+    .brand-sub{display:none;}
+    .search{order:3; flex:1 0 100%; max-width:none; margin:0;}
+    .search input{padding:9px 14px 9px 36px;}
+    .search kbd{display:none;}
+    .top-cta{padding:7px 11px; font-size:11.5px;}
+    .top-cta span{display:inline;}
+    .hero{padding:40px 16px 24px;}
+    .notice{padding:0 16px; margin-bottom:26px;}
+    .filters{position:static; padding:10px 0;}
+    .filters-inner{padding:0 16px;}
+    .section{padding:18px 16px 0;}
+    .grid{grid-template-columns:1fr; gap:12px;}
+    .foot-right{text-align:left;}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *{transition:none!important; animation:none!important;}
+    .card{opacity:1; transform:none;}
+  }
+</style>
+</head>
+<body>
+
+<!-- ===== 顶栏 ===== -->
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="#top" aria-label="学习干货站 首页">
+      <span class="brand-mark">学</span>
+      <span class="brand-txt">
+        <span class="brand-name">学习干货站</span><br>
+        <span class="brand-sub">Study Index</span>
+      </span>
+    </a>
+
+    <div class="search">
+      <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg>
+      <input id="q" type="search" placeholder="搜资源，比如「四六级」「试卷」" aria-label="搜索资源">
+      <kbd>/</kbd>
+    </div>
+
+    <a class="top-cta" href="#notice">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 8.5C4 7 5 6 6.5 6h11C19 6 20 7 20 8.5v9c0 1.5-1 2.5-2.5 2.5h-11C5 20 4 19 4 17.5z"/><path d="M8 11h8M8 14.5h5"/></svg>
+      <span>进群取资源</span>
+    </a>
+  </div>
+</header>
+
+<!-- ===== 头部 ===== -->
+<main id="top">
+<section class="hero">
+  <div class="hero-grid">
+    <div>
+      <div class="eyebrow">大学生情报局 · 资源汇总</div>
+      <h1 class="serif">把整学期的资料，<br><em>一次找齐。</em></h1>
+      <p>网站、知识库、电子书、期末复习、考证、考研与论文，按类归档，点开即用。省下翻群聊记录的时间，拿去多睡半小时。</p>
+      <div class="stats">
+        <div class="stat"><b id="statTotal">22</b><span>资源入口</span></div>
+        <div class="stat"><b>7</b><span>分类归档</span></div>
+        <div class="stat"><b>500+</b><span>门速成课</span></div>
+      </div>
+      <div class="visits" id="visits" title="同一浏览器只计一次，刷新不重复计数">
+        <span class="dot-live" aria-hidden="true"></span>
+        <span>总浏览<b id="vTotal">—</b></span>
+        <span class="sep">·</span>
+        <span>今日访问<b id="vToday">—</b></span>
+      </div>
+    </div>
+    <aside class="hero-side">
+      <span class="no">INDEX<br>2026</span>
+      VOL.01<br>
+      学习 / 考证 / 论文<br>
+      持续更新中
+    </aside>
+  </div>
+</section>
+
+<!-- ===== 群提示 ===== -->
+<section class="notice" id="notice">
+  <div class="notice-inner">
+    <span class="tag">重要</span>
+    <strong>部分资源在资源群公告里。</strong>
+    <span class="hint">微信搜公众号「大学生情报局」，后台发送「进群」，进群后看群公告取链接。</span>
+  </div>
+</section>
+
+<!-- ===== 筛选 ===== -->
+<nav class="filters" aria-label="资源分类筛选">
+  <div class="filters-inner" id="chips"></div>
+</nav>
+
+<!-- ===== 资源区 ===== -->
+<section class="section" id="list"></section>
+<div class="section" style="padding-bottom:0">
+  <div class="empty" id="empty">
+    <div class="big serif">没有找到「<span class="q" id="emptyQ"></span>」</div>
+    <div>换个关键词试试，或点上面的分类慢慢逛。</div>
+  </div>
+</div>
+
+<!-- ===== 底部 ===== -->
+<footer>
+  <div>
+    <div class="foot-brand"><span class="brand-mark">学</span><b>学习干货站</b></div>
+    <div style="margin-top:8px;">资源收集自公开网络，仅供个人学习交流，请勿商用。</div>
+  </div>
+  <div class="foot-right">
+    <div class="wechat">公众号：<b style="color:var(--ink);font-weight:700;">大学生情报局</b></div>
+    <div>回复「进群」获取群公告资源 · 失效链接欢迎后台反馈</div>
+  </div>
+</footer>
+</main>
+
+<button class="totop" id="totop" aria-label="回到顶部">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 19V5M5.5 11.5L12 5l6.5 6.5"/></svg>
+</button>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+/* ================= 数据 ================= */
+const CATS = [
+  {id:'nav',   name:'网站导航', color:'#0F5A50'},
+  {id:'kb',    name:'知识库',   color:'#28599E'},
+  {id:'book',  name:'电子书',   color:'#94601F'},
+  {id:'final', name:'期末',     color:'#B04238'},
+  {id:'cert',  name:'考证',     color:'#3A6B43'},
+  {id:'grad',  name:'考研',     color:'#5A4790'},
+  {id:'paper', name:'论文',     color:'#8A3D5E'}
+];
+
+const ITEMS = [
+  /* 网站导航 */
+  {cat:'nav', title:'考公真题网站', desc:'公务员考试真题库，按年份与题型整理的在线题库，刷题直接进。', form:'网站', url:'https://moon-ke-tiku.github.io/kaogong/index.html', hot:true},
+  {cat:'nav', title:'全网资源网站', desc:'综合型资源站，软件、教程、素材一类的下载入口都在这一个站里。', form:'网站', url:'http://xn--kiv222af3cv90a.top/'},
+  {cat:'nav', title:'大学经验网站', desc:'大学四年经验帖合集：选课、社团、实习、保研，过来人的踩坑记录。', form:'网站', url:'https://moon-ke.github.io/langjian-zsxq-2026/'},
+
+  /* 知识库 */
+  {cat:'kb', title:'秘塔知识库', desc:'一个很猛、很强、很全的整理型知识库，适合当资料总目录先扫一遍。', form:'知识库', url:'https://metaso.cn/s/orPitby', hot:true},
+
+  /* 电子书 */
+  {cat:'book', title:'八万本教材合集', desc:'已按类别收集好的八万本教材，点进在线表格对应分类直接下载。', form:'在线表格', url:'https://docs.qq.com/sheet/DTENpV3dBVkJZeWpW?tab=BB08J2', hot:true},
+  {cat:'book', title:'五万册电子书列表', desc:'五万册电子书的详细下载列表，按书目逐条整理，找书先查这张表。', form:'在线表格', need:true},
+  {cat:'book', title:'Z-Library 搜书地址', desc:'Z-Library 的最新可用地址，放在群公告里，失效了会换新的。', form:'群公告', need:true},
+
+  /* 期末 */
+  {cat:'final', title:'五百门复习文档', desc:'五百门学科的期末复习总结，重点、公式、题库提炼成一册一册的。', form:'在线表格', url:'https://docs.qq.com/sheet/DTENpV3dBVkJZeWpW?tab=g193ca', hot:true},
+  {cat:'final', title:'各高校期末试卷', desc:'各高校历年期末试卷真题，按学校与课程归档，考前对一遍题型。', form:'在线表格', url:'https://docs.qq.com/sheet/DTENpV3dBVkJZeWpW?tab=0wcrgb'},
+  {cat:'final', title:'五百门速成课', desc:'五百门专业课的速成视频，几天补完一学期的节奏，适合临阵磨枪。', form:'在线表格', url:'https://docs.qq.com/sheet/DTENpV3dBVkJZeWpW?tab=dowsqc'},
+  {cat:'final', title:'期末复习文档总表', desc:'期末复习类资料的完整索引，文档、试卷、课程都在这一张总表里。', form:'在线表格', need:true},
+
+  /* 考证 */
+  {cat:'cert', title:'比赛考证资料总表', desc:'竞赛与证书资料的汇总列表，想知道还缺哪张证，先看这张表。', form:'在线表格', url:'https://docs.qq.com/sheet/DTENpV3dBVkJZeWpW?tab=2bbxa3', hot:true},
+  {cat:'cert', title:'2026下教资笔试', desc:'下半年教师资格证笔试资料合集：教材、笔记、真题与押题一整套。', form:'网盘', url:'https://pan.quark.cn/s/47904ff98f4c'},
+  {cat:'cert', title:'2026 英语四六级', desc:'四六级全套备考包，词汇、听力、真题、作文模板按阶段分好。', form:'网盘', url:'https://pan.quark.cn/s/923464a03cb6', hot:true},
+  {cat:'cert', title:'大学生英语竞赛', desc:'大英赛真题与题型训练，含初赛决赛卷和听力音频。', form:'网盘', url:'https://pan.quark.cn/s/e3981c90a2dd'},
+  {cat:'cert', title:'专四专八资料', desc:'英语专业四级、八级备考资料，语法、翻译、写作逐项拆开练。', form:'网盘', url:'https://pan.quark.cn/s/335a7105240e'},
+  {cat:'cert', title:'GRE 英语', desc:'GRE 备考资料包，填空、阅读、数学与作文题库都在里面。', form:'网盘', url:'https://pan.quark.cn/s/f0b8c82df292'},
+  {cat:'cert', title:'BEC 商务英语', desc:'剑桥商务英语初中高级资料，含真题、口语素材与商务词汇。', form:'网盘', url:'https://pan.quark.cn/s/e7427ecbaa17'},
+  {cat:'cert', title:'英语翻译资料', desc:'CATTI 与笔译口译练习材料，术语表、实务案例、历年真题。', form:'网盘', url:'https://pan.quark.cn/s/ee3a17f0ad4d'},
+  {cat:'cert', title:'其他考证资料', desc:'注册会计师、法考、计算机等级等零散证书资料，统一收在这一包。', form:'网盘', url:'https://pan.quark.cn/s/8c442bcd0673'},
+  {cat:'cert', title:'B 站课程汇总', desc:'B 站免费课程思维导图，按学科把优质 UP 主的系统课串成路线。', form:'思维导图', url:'https://gitmind.cn/app/docs/mstvqiq2'},
+
+  /* 考研 */
+  {cat:'grad', title:'27 考研网盘链接', desc:'2027 届考研全套网盘资料，公共课与专业课按科目分文件夹。', form:'网盘', url:'https://pan.quark.cn/s/1c83cdd04f1d', hot:true},
+  {cat:'grad', title:'导师评价', desc:'各高校导师评价汇总表，选导师前先看看师兄师姐怎么说。', form:'在线表格', url:'https://docs.qq.com/sheet/DTENpV3dBVkJZeWpW?tab=u083qi'},
+
+  /* 论文 */
+  {cat:'paper', title:'如何发表论文', desc:'从选题、投稿到返修的完整流程讲解，本科生第一次发论文照着走。', form:'公众号文章', url:'https://mp.weixin.qq.com/s/qoyTmC2zqEimzU4eObmLvQ'},
+  {cat:'paper', title:'论文 AI 降重', desc:'免费降 AI 痕迹与重复率的工具与操作方法，交稿前过一遍。', form:'公众号文章', url:'https://mp.weixin.qq.com/s/L34HVdCtjwbvK_yB6-1KFw', hot:true}
+];
+
+/* ================= 渲染 ================= */
+const chipsEl = document.getElementById('chips');
+const listEl  = document.getElementById('list');
+const emptyEl = document.getElementById('empty');
+const emptyQ  = document.getElementById('emptyQ');
+const qEl     = document.getElementById('q');
+let activeCat = 'all';
+let keyword = '';
+const idxMap = new Map(ITEMS.map((it,i)=>[it, String(i+1).padStart(2,'0')]));
+
+document.getElementById('statTotal').textContent = ITEMS.length;
+
+function catCount(id){
+  return id==='all' ? ITEMS.length : ITEMS.filter(i=>i.cat===id).length;
+}
+
+/* 筛选项 */
+const allChip = document.createElement('button');
+allChip.className = 'chip on';
+allChip.type = 'button';
+allChip.dataset.cat = 'all';
+allChip.innerHTML = `<span class="dot"></span>全部<span class="n">${ITEMS.length}</span>`;
+chipsEl.appendChild(allChip);
+
+CATS.forEach(c=>{
+  const b = document.createElement('button');
+  b.className = 'chip'; b.type='button'; b.dataset.cat = c.id;
+  b.style.setProperty('--cc', c.color);
+  b.innerHTML = `<span class="dot" style="background:${c.color}"></span>${c.name}<span class="n">${catCount(c.id)}</span>`;
+  chipsEl.appendChild(b);
+});
+
+chipsEl.addEventListener('click', e=>{
+  const btn = e.target.closest('.chip');
+  if(!btn) return;
+  activeCat = btn.dataset.cat;
+  [...chipsEl.children].forEach(c=>c.classList.toggle('on', c===btn));
+  render();
+});
+
+/* 搜索 */
+let tId = null;
+qEl.addEventListener('input', ()=>{
+  clearTimeout(tId);
+  tId = setTimeout(()=>{ keyword = qEl.value.trim().toLowerCase(); render(); }, 120);
+});
+document.addEventListener('keydown', e=>{
+  if(e.key === '/' && document.activeElement !== qEl){ e.preventDefault(); qEl.focus(); }
+  if(e.key === 'Escape' && document.activeElement === qEl){ qEl.value=''; keyword=''; render(); qEl.blur(); }
+});
+
+/* 匹配 */
+function match(it){
+  if(activeCat !== 'all' && it.cat !== activeCat) return false;
+  if(!keyword) return true;
+  const catName = CATS.find(c=>c.id===it.cat).name;
+  return (it.title + it.desc + catName + it.form).toLowerCase().includes(keyword);
+}
+
+/* 箭头 */
+const ARROW = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h13M12.5 6l6 6-6 6"/></svg>`;
+
+function render(){
+  const hits = ITEMS.filter(match);
+
+  // 空状态
+  emptyEl.style.display = hits.length ? 'none' : 'block';
+  emptyQ.textContent = qEl.value.trim();
+  listEl.innerHTML = '';
+
+  if(!hits.length) return;
+
+  // 分组
+  const groups = (activeCat === 'all' ? CATS : CATS.filter(c=>c.id===activeCat))
+    .map(c=>({cat:c, arr:hits.filter(i=>i.cat===c.id)}))
+    .filter(g=>g.arr.length);
+
+  groups.forEach(g=>{
+    const head = document.createElement('div');
+    head.className = 'sec-head';
+    head.innerHTML = `<h2 class="serif" style="--catc:${g.cat.color}"><span class="bar" style="--catc:${g.cat.color}"></span>${g.cat.name}</h2>
+      <div class="line"></div><div class="cnt">${String(g.arr.length).padStart(2,'0')} 项</div>`;
+
+    const grid = document.createElement('div');
+    grid.className = 'grid';
+    grid.style.marginBottom = '34px';
+
+    g.arr.forEach((it, k)=>{
+      const el = document.createElement('article');
+      el.className = 'card' + (it.need ? ' need' : '');
+      el.style.setProperty('--catc', g.cat.color);
+      el.tabIndex = 0;
+      el.setAttribute('role','link');
+      el.setAttribute('aria-label', it.title);
+
+      el.innerHTML = `
+        <div class="card-top">
+          <span class="idx">${idxMap.get(it)}</span>
+          <span class="cat-label">${g.cat.name}</span>
+          ${it.hot ? '<span class="hot">热门</span>' : ''}
+        </div>
+        <h3>${it.title}</h3>
+        <p class="desc">${it.desc}</p>
+        <div class="card-foot">
+          <span class="form">${it.form}</span>
+          <span class="arrow">${it.need ? '群内获取' : '前往'}${ARROW}</span>
+        </div>`;
+
+      // 入场动画：错峰
+      setTimeout(()=>el.classList.add('in'), Math.min(k*26 + 40, 420));
+
+      const go = ()=>{
+        if(it.need){ showToast(`「${it.title}」在资源群公告里：公众号「大学生情报局」后台回复「进群」后查看`); return; }
+        window.open(it.url, '_blank', 'noopener');
+      };
+      el.addEventListener('click', go);
+      el.addEventListener('keydown', ev=>{
+        if(ev.key==='Enter' || ev.key===' '){ ev.preventDefault(); go(); }
+      });
+
+      // 中键/辅助点击原生行为由 button 语义替代
+      grid.appendChild(el);
+    });
+
+    listEl.appendChild(head);
+    listEl.appendChild(grid);
+  });
+}
+
+/* toast */
+let toastTimer;
+const toastEl = document.getElementById('toast');
+function showToast(msg){
+  toastEl.textContent = msg;
+  toastEl.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(()=>toastEl.classList.remove('show'), 3600);
+}
+
+/* 回到顶部 */
+const topBtn = document.getElementById('totop');
+window.addEventListener('scroll', ()=>{
+  topBtn.classList.toggle('show', window.scrollY > 420);
+}, {passive:true});
+topBtn.addEventListener('click', ()=>window.scrollTo({top:0, behavior:'smooth'}));
+
+/* ================= 浏览统计 =================
+   同一设备（浏览器）永久只计一次「总浏览」，
+   每天只计一次「今日」，刷新或重复打开都不加数。
+   localStorage 不可用时自动降级为只读展示。            */
+const NS = 'xuexi-ganhuo';
+const API = 'https://abacus.jasoncameron.dev';
+const store = {
+  get(k){ try{ return localStorage.getItem(k); }catch(e){ return null; } },
+  set(k,v){ try{ localStorage.setItem(k,v); }catch(e){} }
+};
+const pad2 = n => String(n).padStart(2,'0');
+function dayKey(d=new Date()){ return 'day' + d.getFullYear() + pad2(d.getMonth()+1) + pad2(d.getDate()); }
+
+async function readCount(key){
+  const r = await fetch(`${API}/get/${NS}/${key}`, {cache:'no-store'});
+  if(!r.ok) throw new Error('read');
+  return (await r.json()).value;
+}
+async function addCount(key){
+  const r = await fetch(`${API}/hit/${NS}/${key}`, {cache:'no-store'});
+  if(!r.ok) throw new Error('hit');
+  return (await r.json()).value;
+}
+
+const fmt = n => (typeof n === 'number' ? n.toLocaleString('zh-CN') : '—');
+const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+function countTo(el, target){
+  if(reduceMotion || typeof target !== 'number'){ el.textContent = fmt(target); return; }
+  const dur = 650, t0 = performance.now();
+  function tick(now){
+    const p = Math.min((now - t0) / dur, 1);
+    const eased = 1 - Math.pow(1 - p, 3);
+    el.textContent = fmt(Math.round(target * eased));
+    if(p < 1) requestAnimationFrame(tick);
+    else el.textContent = fmt(target);
+  }
+  requestAnimationFrame(tick);
+}
+
+async function initStats(){
+  const tEl = document.getElementById('vTotal');
+  const dEl = document.getElementById('vToday');
+  const tKey = 'total', dKey = dayKey();
+
+  // 设备唯一标识（仅用于本机去重标记，不上传）
+  if(!store.get('sg_uid')){
+    store.set('sg_uid', Math.random().toString(36).slice(2,10) + Date.now().toString(36));
+  }
+
+  let total = null, today = null;
+
+  // 先读当前值，读失败不阻塞计数
+  try{
+    [total, today] = await Promise.all([readCount(tKey), readCount(dKey)]);
+  }catch(e){}
+
+  // 首次访问这台设备才给总数 +1
+  if(!store.get('sg_c_total')){
+    try{
+      total = await addCount(tKey);
+      store.set('sg_c_total','1');
+    }catch(e){}
+  }
+  // 今天这台设备第一次来才给今日 +1
+  if(store.get('sg_c_day') !== dKey){
+    try{
+      today = await addCount(dKey);
+      store.set('sg_c_day', dKey);
+    }catch(e){}
+  }
+
+  // 有任何一边拿到数字就展示，两边都失败则保留占位符
+  if(typeof total === 'number' || typeof today === 'number'){
+    if(typeof total === 'number') countTo(tEl, total);
+    if(typeof today === 'number') countTo(dEl, today);
+  }
+}
+
+if(document.readyState === 'loading'){
+  document.addEventListener('DOMContentLoaded', initStats);
+}else{
+  initStats();
+}
+
+render();
+</script>
+</body>
+</html>
