@@ -609,7 +609,7 @@ topBtn.addEventListener('click', ()=>window.scrollTo({top:0, behavior:'smooth'})
    同一设备（浏览器）永久只计一次「总浏览」，
    每天只计一次「今日」，刷新或重复打开都不加数。
    localStorage 不可用时自动降级为只读展示。            */
-const NS = 'xuexi-ganhuo-live';
+const NS = 'xuexi-ganhuo-site';
 const API = 'https://abacus.jasoncameron.dev';
 const store = {
   get(k){ try{ return localStorage.getItem(k); }catch(e){ return null; } },
@@ -620,37 +620,26 @@ function dayKey(d=new Date()){ return 'day' + d.getFullYear() + pad2(d.getMonth(
 
 async function readCount(key){
   const r = await fetch(`${API}/get/${NS}/${key}`, {cache:'no-store'});
+  if(r.status === 404) return 0;          // 键还不存在，等于 0
   if(!r.ok) throw new Error('read');
-  return (await r.json()).value;
+  const v = (await r.json()).value;
+  return typeof v === 'number' ? v : 0;
 }
 async function addCount(key){
   const r = await fetch(`${API}/hit/${NS}/${key}`, {cache:'no-store'});
   if(!r.ok) throw new Error('hit');
-  return (await r.json()).value;
+  const v = (await r.json()).value;
+  return typeof v === 'number' ? v : null;
 }
 
 const fmt = n => (typeof n === 'number' ? n.toLocaleString('zh-CN') : '—');
-const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-function countTo(el, target){
-  if(reduceMotion || typeof target !== 'number'){ el.textContent = fmt(target); return; }
-  const dur = 650, t0 = performance.now();
-  function tick(now){
-    const p = Math.min((now - t0) / dur, 1);
-    const eased = 1 - Math.pow(1 - p, 3);
-    el.textContent = fmt(Math.round(target * eased));
-    if(p < 1) requestAnimationFrame(tick);
-    else el.textContent = fmt(target);
-  }
-  requestAnimationFrame(tick);
-}
 
 async function initStats(){
   const tEl = document.getElementById('vTotal');
   const dEl = document.getElementById('vToday');
   const tKey = 'total', dKey = dayKey();
 
-  // 设备唯一标识（仅用于本机去重标记，不上传）
+  // 设备唯一标识（只存在本机，用于去重标记，不上传）
   if(!store.get('sg_uid')){
     store.set('sg_uid', Math.random().toString(36).slice(2,10) + Date.now().toString(36));
   }
@@ -659,29 +648,28 @@ async function initStats(){
 
   // 先读当前值，读失败不阻塞计数
   try{
-    [total, today] = await Promise.all([readCount(tKey), readCount(dKey)]);
+    const vals = await Promise.all([readCount(tKey), readCount(dKey)]);
+    total = vals[0]; today = vals[1];
   }catch(e){}
 
-  // 首次访问这台设备才给总数 +1
+  // 这台设备第一次访问才给总数 +1
   if(!store.get('sg_c_total')){
     try{
-      total = await addCount(tKey);
-      store.set('sg_c_total','1');
+      const v = await addCount(tKey);
+      if(typeof v === 'number'){ total = v; store.set('sg_c_total','1'); }
     }catch(e){}
   }
-  // 今天这台设备第一次来才给今日 +1
+  // 这台设备今天第一次来才给今日 +1
   if(store.get('sg_c_day') !== dKey){
     try{
-      today = await addCount(dKey);
-      store.set('sg_c_day', dKey);
+      const v = await addCount(dKey);
+      if(typeof v === 'number'){ today = v; store.set('sg_c_day', dKey); }
     }catch(e){}
   }
 
-  // 有任何一边拿到数字就展示，两边都失败则保留占位符
-  if(typeof total === 'number' || typeof today === 'number'){
-    if(typeof total === 'number') countTo(tEl, total);
-    if(typeof today === 'number') countTo(dEl, today);
-  }
+  // 拿到数字就展示；两边都失败则保留占位符
+  if(typeof total === 'number') tEl.textContent = fmt(total);
+  if(typeof today === 'number') dEl.textContent = fmt(today);
 }
 
 if(document.readyState === 'loading'){
