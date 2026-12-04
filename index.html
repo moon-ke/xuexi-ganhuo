@@ -609,7 +609,7 @@ topBtn.addEventListener('click', ()=>window.scrollTo({top:0, behavior:'smooth'})
    同一设备（浏览器）永久只计一次「总浏览」，
    每天只计一次「今日」，刷新或重复打开都不加数。
    localStorage 不可用时自动降级为只读展示。            */
-const NS = 'xuexi-ganhuo-site';
+const NS = 'xuexi-ganhuo-main';
 const API = 'https://abacus.jasoncameron.dev';
 const store = {
   get(k){ try{ return localStorage.getItem(k); }catch(e){ return null; } },
@@ -645,31 +645,32 @@ async function initStats(){
   }
 
   let total = null, today = null;
+  const show = () => {
+    if(typeof total === 'number') tEl.textContent = fmt(total);
+    if(typeof today === 'number') dEl.textContent = fmt(today);
+  };
 
-  // 先读当前值，读失败不阻塞计数
+  // 先读当前值并立刻展示，读失败不阻塞计数
   try{
     const vals = await Promise.all([readCount(tKey), readCount(dKey)]);
     total = vals[0]; today = vals[1];
+    show();
   }catch(e){}
 
   // 这台设备第一次访问才给总数 +1
   if(!store.get('sg_c_total')){
     try{
       const v = await addCount(tKey);
-      if(typeof v === 'number'){ total = v; store.set('sg_c_total','1'); }
+      if(typeof v === 'number'){ total = v; store.set('sg_c_total','1'); show(); }
     }catch(e){}
   }
   // 这台设备今天第一次来才给今日 +1
   if(store.get('sg_c_day') !== dKey){
     try{
       const v = await addCount(dKey);
-      if(typeof v === 'number'){ today = v; store.set('sg_c_day', dKey); }
+      if(typeof v === 'number'){ today = v; store.set('sg_c_day', dKey); show(); }
     }catch(e){}
   }
-
-  // 拿到数字就展示；两边都失败则保留占位符
-  if(typeof total === 'number') tEl.textContent = fmt(total);
-  if(typeof today === 'number') dEl.textContent = fmt(today);
 }
 
 if(document.readyState === 'loading'){
