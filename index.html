@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>学习干货站 · 大学生资源索引</title>
-<meta name="description" content="29 个学习资源入口，按网站、知识库、电子书、期末、考研考公、考证、论文七类归档。">
+<meta name="description" content="29 个学习资源入口，期末、考研考公、考证、论文在前，网站与工具资料在后，共七类。">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2346C8A6'/%3E%3Ctext x='32' y='45' font-size='36' font-family='serif' font-weight='700' fill='%230D1418' text-anchor='middle'%3E%E5%AD%A6%3C/text%3E%3C/svg%3E">
 <link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Sans+SC:wght@300;400;500;700&family=Noto+Serif+SC:wght@600;700&display=swap">
 <style>
@@ -363,7 +363,7 @@ window.addEventListener('resize', markWide, {passive:true});
   <header class="hero">
     <div class="kicker">大学生情报局 · 资源汇总</div>
     <h1>学习干货站</h1>
-    <p><b id="statTotal">28</b> 个入口，按学期里真正会用到的场景分成七类：选课、期末、考研考公、考证、论文，点开就能用。</p>
+    <p><b id="statTotal">28</b> 个入口，按学期里最急的场景排：期末、考研考公、考证、论文在前，然后是工具与资料。</p>
   </header>
 
   <div class="notice">
@@ -400,12 +400,12 @@ window.addEventListener('resize', markWide, {passive:true});
 /* ================= 数据 ================= */
 const CATS = [
   {id:'nav',   name:'网站导航'},
-  {id:'kb',    name:'知识库'},
-  {id:'book',  name:'电子书'},
   {id:'final', name:'期末'},
   {id:'grad',  name:'考研与考公'},
   {id:'cert',  name:'考证'},
-  {id:'paper', name:'论文'}
+  {id:'paper', name:'论文'},
+  {id:'kb',    name:'知识库'},
+  {id:'book',  name:'电子书'}
 ];
 
 const ITEMS = [
