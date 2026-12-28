@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>学习干货站 · 大学生资源索引</title>
-<meta name="description" content="29 个学习资源入口，按网站、知识库、电子书、期末、考证、考研、论文七类归档。">
+<meta name="description" content="29 个学习资源入口，按网站、知识库、电子书、期末、考研考公、考证、论文七类归档。">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2346C8A6'/%3E%3Ctext x='32' y='45' font-size='36' font-family='serif' font-weight='700' fill='%230D1418' text-anchor='middle'%3E%E5%AD%A6%3C/text%3E%3C/svg%3E">
 <link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Sans+SC:wght@300;400;500;700&family=Noto+Serif+SC:wght@600;700&display=swap">
 <style>
@@ -363,7 +363,7 @@ window.addEventListener('resize', markWide, {passive:true});
   <header class="hero">
     <div class="kicker">大学生情报局 · 资源汇总</div>
     <h1>学习干货站</h1>
-    <p><b id="statTotal">28</b> 个入口，按学期里真正会用到的场景分成七类：选课、期末、考证、考研、论文，点开就能用。</p>
+    <p><b id="statTotal">28</b> 个入口，按学期里真正会用到的场景分成七类：选课、期末、考研考公、考证、论文，点开就能用。</p>
   </header>
 
   <div class="notice">
@@ -403,20 +403,18 @@ const CATS = [
   {id:'kb',    name:'知识库'},
   {id:'book',  name:'电子书'},
   {id:'final', name:'期末'},
+  {id:'grad',  name:'考研与考公'},
   {id:'cert',  name:'考证'},
-  {id:'grad',  name:'考研'},
   {id:'paper', name:'论文'}
 ];
 
 const ITEMS = [
   /* 网站导航 */
-  {cat:'nav', title:'考公真题网站', desc:'公务员考试真题库，按年份与题型整理的在线题库，刷题直接进。', form:'网站', url:'https://moon-ke-tiku.github.io/kaogong/index.html', hot:true},
   {cat:'nav', title:'全网资源网站', desc:'综合型资源站，软件、教程、素材一类的下载入口都在这一个站里。', form:'网站', url:'https://xn--kiv222af3cv90a.top/'},
   {cat:'nav', title:'AI 黑科技工具库', desc:'九个分类的软件与 AI 工具网盘合集：Adobe 全家桶、绘图、视频、办公、编程都在里面。', form:'网站', url:'https://xn--kiv222af3cv90a.top/tools.html'},
   {cat:'nav', title:'大学经验网站', desc:'大学四年经验帖合集：选课、社团、实习、保研，过来人的踩坑记录。', form:'网站', url:'https://moon-ke.github.io/langjian-zsxq-2026/'},
   {cat:'nav', title:'大学期末复习', desc:'复习资料库：课程笔记与各院校考研真题，按学校和科目分类，翻到就能下。', form:'网站', url:'https://xn--xhq02y0gz4eg2fdt3k.cn/fuxi-ziliao/'},
   {cat:'nav', title:'K12 知识图谱', desc:'中小学到高中各科知识点连成一张图，按教材版本和册次看先修关系，顺着走。', form:'网站', url:'https://xn--xhq02y0gz4eg2fdt3k.cn/k12-zhishitupu/#/'},
-  {cat:'nav', title:'考研导航', desc:'24 个入口按择校、网报、真题、复试、调剂分好组，链接直接落到真题与资料那一段。', form:'网站', url:'https://xn--xhq02y0gz4eg2fdt3k.cn/kaoyan/#g3', hot:true},
 
   /* 知识库 */
   {cat:'kb', title:'秘塔知识库', desc:'一个很猛、很强、很全的整理型知识库，适合当资料总目录先扫一遍。', form:'知识库', url:'https://metaso.cn/s/orPitby', hot:true},
@@ -444,7 +442,9 @@ const ITEMS = [
   {cat:'cert', title:'其他考证资料', desc:'注册会计师、法考、计算机等级等零散证书资料，统一收在这一包。', form:'网盘', url:'https://pan.quark.cn/s/8c442bcd0673'},
   {cat:'cert', title:'B 站课程汇总', desc:'B 站免费课程思维导图，按学科把优质 UP 主的系统课串成路线。', form:'思维导图', url:'https://gitmind.cn/app/docs/mstvqiq2'},
 
-  /* 考研 */
+  /* 考研与考公 */
+  {cat:'grad', title:'考公真题网站', desc:'公务员考试真题库，按年份与题型整理的在线题库，刷题直接进。', form:'网站', url:'https://moon-ke-tiku.github.io/kaogong/index.html', hot:true},
+  {cat:'grad', title:'考研导航', desc:'24 个入口按择校、网报、真题、复试、调剂分好组，链接直接落到真题与资料那一段。', form:'网站', url:'https://xn--xhq02y0gz4eg2fdt3k.cn/kaoyan/#g3', hot:true},
   {cat:'grad', title:'27 考研网盘链接', desc:'2027 届考研全套网盘资料，公共课与专业课按科目分文件夹。', form:'网盘', url:'https://pan.quark.cn/s/1c83cdd04f1d', hot:true},
   {cat:'grad', title:'导师评价', desc:'各高校导师评价汇总表，选导师前先看看师兄师姐怎么说。', form:'在线表格', url:'https://docs.qq.com/sheet/DTENpV3dBVkJZeWpW?tab=u083qi'},
 
