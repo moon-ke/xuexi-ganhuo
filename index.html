@@ -20,6 +20,7 @@
   --ink-2:#B4B9C0;
   --muted:#7A828C;
   --chip-bg:rgba(255,255,255,.05);
+  --on-accent:#12161B;
 
   /* 分类色：深色主题 */
   --c-nav:#46C8A6;  --c-kb:#6E9DF7;   --c-book:#E3A15C;
@@ -36,6 +37,7 @@
   --ink-2:#40454C;
   --muted:#787E86;
   --chip-bg:rgba(22,26,30,.04);
+  --on-accent:#FFFFFF;
 
   /* 分类色：浅色主题压暗，保证对比 */
   --c-nav:#116B58;  --c-kb:#2C56A8;  --c-book:#8A5A1C;
@@ -126,6 +128,12 @@ button{font-family:inherit;}
   padding:0 13px; height:36px; font-size:12.5px; cursor:pointer; transition:.18s; white-space:nowrap;
 }
 .ghost-btn:hover{border-color:var(--c-final); color:var(--c-final);}
+.solid-btn{
+  border:1px solid var(--c-book); background:var(--c-book); color:var(--on-accent); border-radius:8px;
+  padding:0 14px; height:36px; font-size:12.5px; font-weight:600; cursor:pointer;
+  transition:.18s; white-space:nowrap; font-family:inherit;
+}
+.solid-btn:hover{filter:brightness(1.08);}
 .icon-btn{
   width:36px;height:36px;border-radius:9px;border:1px solid var(--line-2); background:var(--panel);
   color:var(--ink-2); display:grid;place-items:center; cursor:pointer; transition:.18s;
@@ -141,7 +149,11 @@ button{font-family:inherit;}
 .m-brand b{font-size:14px;}
 
 /* hero */
-.hero{padding:32px 34px 16px; max-width:1180px;}
+.hero{
+  padding:30px 34px 16px; max-width:1180px;
+  display:flex; align-items:center; gap:30px; justify-content:space-between;
+}
+.hero-text{min-width:0;}
 .kicker{
   display:inline-flex; align-items:center; gap:8px; font-size:11px; letter-spacing:.18em;
   color:var(--muted); margin-bottom:9px;
@@ -151,7 +163,25 @@ button{font-family:inherit;}
   font-family:"Noto Serif SC","Songti SC",serif; font-weight:700; margin:0 0 7px;
   font-size:clamp(25px,3vw,32px); letter-spacing:.01em; line-height:1.3;
 }
-.hero p{margin:0; color:var(--ink-2); font-size:13.5px; font-weight:300; max-width:640px;}
+.hero p{margin:0; color:var(--ink-2); font-size:13.5px; font-weight:300; max-width:620px;}
+
+/* 首屏推广位 */
+.promo{
+  flex:0 0 306px; display:flex; flex-direction:column; gap:5px; position:relative;
+  padding:13px 16px 12px; border-radius:12px; text-decoration:none;
+  border:1px solid color-mix(in srgb, var(--c-book) 40%, transparent);
+  background:color-mix(in srgb, var(--c-book) 9%, var(--panel));
+  transition:transform .18s, border-color .18s, background .18s;
+}
+.promo:hover{transform:translateY(-2px); border-color:var(--c-book); background:color-mix(in srgb, var(--c-book) 14%, var(--panel));}
+.promo-tag{
+  align-self:flex-start; font-size:9.5px; letter-spacing:.16em; font-weight:700;
+  color:var(--on-accent); background:var(--c-book); padding:2px 7px; border-radius:4px;
+}
+.promo-title{font-size:15px; font-weight:600; line-height:1.45; color:var(--ink); letter-spacing:.01em;}
+.promo-title b{color:var(--c-book); font-weight:700;}
+.promo-sub{font-size:11.5px; color:var(--muted); line-height:1.6; font-weight:300;}
+.promo-go{font-size:11.5px; color:var(--c-book); margin-top:3px; letter-spacing:.02em;}
 .hero p b{font-weight:600; color:var(--ink);}
 
 /* 群提示：细条 */
@@ -239,6 +269,11 @@ footer{
 }
 footer b{color:var(--ink-2); font-weight:600;}
 
+/* 顶部推广按钮 */
+document.getElementById('promoBtn').addEventListener('click', ()=>{
+  window.open('https://xn--xhq02y0gz4eg2fdt3k.cn/tuiguang/', '_blank', 'noopener');
+});
+
 /* 进群按钮 */
 document.getElementById('joinBtn').addEventListener('click', ()=>{
   showToast('公众号「大学生情报局」后台回复「进群」，资源群公告里有完整链接');
@@ -272,10 +307,12 @@ document.getElementById('joinBtn').addEventListener('click', ()=>{
   .m-brand{display:flex;}
   .top{padding:10px 16px; flex-wrap:wrap; gap:10px; position:static;}
   .ghost-btn{display:none;}
+  .solid-btn{display:none;}
   .search{order:3; flex:0 0 100%; max-width:none;}
   .search kbd{display:none;}
   .chips{display:flex;}
-  .hero{padding:18px 16px 2px;}
+  .hero{padding:18px 16px 2px; flex-direction:column; align-items:stretch; gap:12px;}
+  .promo{flex:0 0 auto; width:auto;}
   .notice{margin:12px 16px 0; font-size:12px; gap:6px 9px;}
   .list-wrap{padding:12px 16px 32px;}
   .empty{margin:0 16px;}
@@ -336,6 +373,7 @@ document.getElementById('joinBtn').addEventListener('click', ()=>{
     </div>
     <div class="spacer"></div>
     <button class="ghost-btn" id="joinBtn">进群取资源</button>
+    <button class="solid-btn" id="promoBtn">推广合作</button>
     <button class="icon-btn" id="theme" aria-label="切换深浅色" title="切换深浅色">
       <svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="4.2"/><path d="M12 3v2.2M12 18.8V21M3 12h2.2M18.8 12H21M5.6 5.6l1.6 1.6M16.8 16.8l1.6 1.6M18.4 5.6l-1.6 1.6M7.2 16.8l-1.6 1.6"/></svg>
       <svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20 14.5A8.2 8.2 0 1 1 9.5 4a6.6 6.6 0 0 0 10.5 10.5Z"/></svg>
@@ -345,9 +383,17 @@ document.getElementById('joinBtn').addEventListener('click', ()=>{
   <nav class="chips" id="chips" aria-label="分类筛选"></nav>
 
   <header class="hero">
-    <div class="kicker">大学生情报局 · 资源汇总</div>
-    <h1>学习干货站</h1>
-    <p><b id="statTotal">28</b> 个入口，按学期里最急的场景排：期末、考研考公、考证、论文在前，然后是工具与资料。</p>
+    <div class="hero-text">
+      <div class="kicker">大学生情报局 · 资源汇总</div>
+      <h1>学习干货站</h1>
+      <p><b id="statTotal">29</b> 个入口，按学期里最急的场景排：期末、考研考公、考证、论文在前，然后是工具与资料。</p>
+    </div>
+    <a class="promo" href="https://xn--xhq02y0gz4eg2fdt3k.cn/tuiguang/" target="_blank" rel="noopener">
+      <span class="promo-tag">推广合作</span>
+      <span class="promo-title">论文降 AIGC 推广，佣金 <b>25%</b></span>
+      <span class="promo-sub">分享专属链接，下单即分润 · 0 元加入</span>
+      <span class="promo-go">了解详情</span>
+    </a>
   </header>
 
   <div class="notice">
@@ -595,6 +641,11 @@ function showToast(msg){
   clearTimeout(toastTimer);
   toastTimer = setTimeout(()=>toastEl.classList.remove('show'), 3600);
 }
+
+/* 顶部推广按钮 */
+document.getElementById('promoBtn').addEventListener('click', ()=>{
+  window.open('https://xn--xhq02y0gz4eg2fdt3k.cn/tuiguang/', '_blank', 'noopener');
+});
 
 /* 进群按钮 */
 document.getElementById('joinBtn').addEventListener('click', ()=>{
